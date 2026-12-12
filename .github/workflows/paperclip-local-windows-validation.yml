@@ -1,0 +1,57 @@
+name: Paperclip local Windows validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paperclip-local-windows-validation
+  cancel-in-progress: false
+
+jobs:
+  validate-project-tools-fix:
+    # Register a dedicated Windows runner with these labels.
+    # Do not run this under your everyday Windows account.
+    runs-on: [self-hosted, Windows, X64, paperclip-local]
+    timeout-minutes: 45
+    steps:
+      - name: Checkout the reviewed fix branch
+        uses: actions/checkout@v4
+        with:
+          ref: fix/shared-zod-project-tool-schema
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Enable pinned pnpm
+        shell: pwsh
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.15.4 --activate
+          node --version
+          pnpm --version
+
+      - name: Install dependencies
+        shell: pwsh
+        run: pnpm install --frozen-lockfile
+
+      - name: Regression test shared project-tool schema
+        shell: pwsh
+        run: pnpm exec vitest run --project @paperclipai/shared packages/shared/src/validators/project-tool-input.test.ts
+
+      - name: Regression test server project-tools advertisement
+        shell: pwsh
+        run: pnpm exec vitest run --project @paperclipai/server server/src/__tests__/project-tools-pagination.test.ts
+
+      - name: Typecheck shared package
+        shell: pwsh
+        run: pnpm --filter @paperclipai/shared typecheck
+
+      - name: Typecheck server package
+        shell: pwsh
+        run: pnpm --filter @paperclipai/server typecheck
