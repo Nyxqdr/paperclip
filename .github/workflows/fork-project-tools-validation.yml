@@ -10,6 +10,7 @@ on:
       - "pnpm-lock.yaml"
       - "package.json"
       - "pnpm-workspace.yaml"
+      - "tests/runner-e2e/source-sdk-public-inputs.json"
       - ".github/workflows/fork-project-tools-validation.yml"
   workflow_dispatch:
 
@@ -46,3 +47,9 @@ jobs:
 
       - name: Test server project-tools schema advertisement
         run: pnpm exec vitest run --project @paperclipai/server server/src/__tests__/project-tools-pagination.test.ts
+
+      - name: Typecheck shared package
+        run: pnpm --filter @paperclipai/shared typecheck
+
+      - name: Typecheck server package
+        run: pnpm --filter @paperclipai/server typecheck
