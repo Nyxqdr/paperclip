@@ -1,0 +1,49 @@
+name: Fork project-tools validation
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - "packages/shared/**"
+      - "server/src/services/project-tools.ts"
+      - "server/src/__tests__/project-tools-pagination.test.ts"
+      - "pnpm-lock.yaml"
+      - "package.json"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/fork-project-tools-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-project-tools-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  focused-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Set up pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.15.4 --activate
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test shared project-tool schema
+        run: pnpm exec vitest run --project @paperclipai/shared packages/shared/src/validators/project-tool-input.test.ts
+
+      - name: Test server project-tools schema advertisement
+        run: pnpm exec vitest run --project @paperclipai/server server/src/__tests__/project-tools-pagination.test.ts
