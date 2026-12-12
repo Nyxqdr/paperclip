@@ -7,7 +7,7 @@ describe("create_project tool input", () => {
     expect(createProjectToolInputSchema.safeParse({ name: "Project", idempotencyKey: "key" }).success).toBe(true);
   });
 
-  // Keep JSON Schema conversion on the same Zod instance that constructed the schema.
+  // Regression guard: schema conversion must use the exact Zod instance that constructed it.
   it("converts to JSON Schema, including its record fields, with the Zod instance that built it", () => {
     const schema = createProjectToolInputJsonSchema();
     expect(schema).toMatchObject({ type: "object", properties: { name: expect.any(Object), env: expect.any(Object) } });
