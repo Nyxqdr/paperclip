@@ -579,7 +579,7 @@
     "packages/shared/src/validators/partial.ts": "fa60ec7481fc14175365e9e500c814b159f1ab53",
     "packages/shared/src/validators/plugin.test.ts": "18ed32b80e6d1a0547188ef0320ff3228bb4dae7",
     "packages/shared/src/validators/plugin.ts": "0a48d6afb0382e4dcd760d00d4f8dd710a25a539",
-    "packages/shared/src/validators/project-tool-input.test.ts": "a78cf8c7cebc9eae7e3d35bf777ada58e6019ac5",
+    "packages/shared/src/validators/project-tool-input.test.ts": "ffdb6e2b9f20958f1451bbdeb387b9868a5b13a5",
     "packages/shared/src/validators/project.ts": "d31141ce8e5b81af12cfa2c2168308c083758dcb",
     "packages/shared/src/validators/provider-trace.ts": "b38b6200a2e51513f5dca0f8b008f2fe68175e82",
     "packages/shared/src/validators/recent-tasks.ts": "8664fd1e88ec1c8060ef1a867cef925fb961982d",
@@ -631,7 +631,6 @@
     "tsconfig.json": "994ee490fb97be7cc0954f4dfd88cf0723290e6c"
   },
   "lockSha256": "292d007c74f2e07a3eb8aeb29d3d68c286b471a1c368819c09b5aac6d2ad216f",
-  "packages/shared/src/validators/project-tool-input.test.ts": "ffdb6e2b9f20958f1451bbdeb387b9868a5b13a5",
   "parserEntrySha256": "6969920ae0610df927b6b3e675d1309372c268e36d391652af8e3e0183cbe8f8",
   "parserPackageSha256": "6d6a65b879cd7cd249a4367c0b57cce00e78c728de45056ac2a5ca1d1f528d1a",
   "zodEntrySha256": "d93a8730d52c0fedab13619c8bc971cc99934c13d8dce7c97ee4d03a98d4096e",
