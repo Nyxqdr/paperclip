@@ -1,4 +1,5 @@
 {
+  "compilerPackageSha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e",
   "inputs": {
     "package.json": "354278a30c4bf638564d6692a4b1f17ab85c7848",
     "packages/plugins/sdk/package.json": "b7a4936e2803fd0d3b32dd7f17fc1ea86609ead0",
@@ -630,11 +631,11 @@
     "tsconfig.json": "994ee490fb97be7cc0954f4dfd88cf0723290e6c"
   },
   "lockSha256": "292d007c74f2e07a3eb8aeb29d3d68c286b471a1c368819c09b5aac6d2ad216f",
-  "compilerPackageSha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e",
-  "parserPackageSha256": "6d6a65b879cd7cd249a4367c0b57cce00e78c728de45056ac2a5ca1d1f528d1a",
+  "packages/shared/src/validators/project-tool-input.test.ts": "ffdb6e2b9f20958f1451bbdeb387b9868a5b13a5",
   "parserEntrySha256": "6969920ae0610df927b6b3e675d1309372c268e36d391652af8e3e0183cbe8f8",
-  "zodPackageSha256": "c2d190d9ee4e0bdb60332aaa2130a6a98d65ddb903fe1d29248b15de57832c45",
+  "parserPackageSha256": "6d6a65b879cd7cd249a4367c0b57cce00e78c728de45056ac2a5ca1d1f528d1a",
   "zodEntrySha256": "d93a8730d52c0fedab13619c8bc971cc99934c13d8dce7c97ee4d03a98d4096e",
+  "zodPackageSha256": "c2d190d9ee4e0bdb60332aaa2130a6a98d65ddb903fe1d29248b15de57832c45",
   "zodTypeFiles": {
     "index.d.cts": "31506fd6e72c0d09e082b2f0b3741e6bbe90670361c9560ef998bdb1e56edc3e",
     "v4/classic/external.d.cts": "88c4f1da1a1a6f8ca005fa1a4241897da754b7120fdb731b51a4434232bbcb42",
